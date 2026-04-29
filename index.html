@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+  <html lang="ar" dir="rtl">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>&#1593;&#1610;&#1583; &#1605;&#1610;&#1604;&#1575;&#1583; &#1587;&#1593;&#1610;&#1583;</title>
+      <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+      <style>
+          :root { --bg: #0f0a1e; --purple: #4c1d95; --rose: #db2777; --gold: #fbbf24; }
+          body { margin: 0; padding: 0; background-color: var(--bg); color: #fff; font-family: 'Scheherazade New', serif; overflow-x: hidden; text-align: center; }
+        .stars-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+        .star { position: absolute; background: #fff; border-radius: 50%; opacity: 0; animation: twinkle var(--d) infinite; }
+                @keyframes twinkle { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+        .orb { position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.4; z-index: -1; animation: float 15s infinite alternate; }
+        .orb1 { width: 300px; height: 300px; background: var(--purple); top: -100px; left: -100px; }
+        .orb2 { width: 250px; height: 250px; background: var(--rose); bottom: -50px; right: -50px; animation-delay: -5s; }
+        @keyframes float { from { transform: translate(0, 0); } to { transform: translate(30px, 50px); } }
+        .content { position: relative; z-index: 1; padding: 40px 20px; }
+        .date { font-size: 1.4rem; color: var(--gold); margin-bottom: 10px; opacity: 0.9; }
+        .name { font-size: 4.5rem; margin: 0; background: linear-gradient(to right, #fcd34d, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 10px rgba(251,191,36,0.3)); }
+                  .subtitle { font-size: 1.8rem; color: #e2d1f0; margin-top: 5px; }
+                .cake-area { margin: 40px 0; cursor: pointer; }
+        .flame { transition: opacity 0.5s ease; filter: url(#glow); }
+                  .wish-msg { font-size: 2rem; color: var(--gold); margin: 25px 0; display: none; text-shadow: 0 0 15px rgba(251,191,36,0.5); }
+        .poem-section { display: none; max-width: 600px; margin: 30px auto; padding: 25px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; backdrop-filter: blur(5px); transition: opacity 1s; opacity: 0; }
+        .poem-section p { font-size: 1.5rem; line-height: 2; color: #f3e8ff; margin: 15px 0; }
+                .msg-btn { display: none; background: linear-gradient(135deg, var(--purple), var(--rose)); color: #fff; border: none; padding: 12px 30px; font-size: 1.4rem; border-radius: 30px; cursor: pointer; margin-top: 20px; transition: transform 0.3s; font-family: 'Scheherazade New', serif; }
+                .msg-btn:hover { transform: scale(1.05); }
+        .personal-msg { display: none; font-size: 1.4rem; color: #fbcfe8; margin-top: 20px; max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.8; }
+                #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; }
+            </style>
+              </head>
+              <body>
+                  <div class="stars-container" id="stars"></div>
+              <div class="orb orb1"></div>
+              <div class="orb orb2"></div>
+    <canvas id="confetti-canvas"></canvas>
+
+              <div class="content">
+                  <div class="date">&#10022; &#1633; &#1605;&#1575;&#1610;&#1608; &#10022;</div>
+                  <h1 class="name">&#1585;&#1607;&#1575;&#1605;</h1>
+                  <div class="subtitle">&#1593;&#1610;&#1583; &#1605;&#1610;&#1604;&#1575;&#1583; &#1587;&#1593;&#1610;&#1583; &#127826;</div>
+
+                  <div class="cake-area">
+                      <svg viewBox="0 0 300 200" width="300" height="200">
+                          <rect x="50" y="100" width="200" height="80" rx="10" fill="#6d28d9" />
+                          <rect x="70" y="60" width="160" height="40" rx="8" fill="#7c3aed" />
+                          <g class="candle" onclick="extinguish(0)">
+                              <rect x="100" y="30" width="10" height="30" fill="#f472b6" />
+                              <path class="flame" id="flame0" d="M105,10 Q112,20 105,30 Q98,20 105,10" fill="#fbbf24" />
+                          </g>
+                          <g class="candle" onclick="extinguish(1)">
+                              <rect x="145" y="20" width="10" height="40" fill="#f472b6" />
+                              <path class="flame" id="flame1" d="M150,0 Q157,10 150,20 Q143,10 150,0" fill="#fbbf24" />
+                          </g>
+                          <g class="candle" onclick="extinguish(2)">
+                              <rect x="190" y="30" width="10" height="30" fill="#f472b6" />
+                              <path class="flame" id="flame2" d="M195,10 Q202,20 195,30 Q188,20 195,10" fill="#fbbf24" />
+                          </g>
+                          <filter id="glow"><feGaussianBlur stdDeviation="2" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                      </svg>
+                  </div>
+
+                  <div class="wish-msg" id="wish">&#1603;&#1604; &#1575;&#1604;&#1571;&#1605;&#1606;&#1610;&#1575;&#1578; &#1604;&#1603; &#1608;&#1581;&#1583;&#1603; &#10024;</div>
+
+                  <div class="poem-section" id="poem">
+                      <p>&#1575;&#1587;&#1605;&#1612; &#1603;&#1571;&#1606;&#1607; &#1575;&#1604;&#1605;&#1591;&#1585; &#1581;&#1610;&#1606; &#1610;&#1578;&#1585;&#1583;&#1583; &#1602;&#1576;&#1604; &#1571;&#1606; &#1610;&#1606;&#1586;&#1604;<br>&#1604;&#1575; &#1593;&#1575;&#1589;&#1601;&#1577; &#1604;&#1575; &#1594;&#1610;&#1575;&#1576;<br>&#1601;&#1602;&#1591; &#1584;&#1604;&#1603; &#1575;&#1604;&#1606;&#1608;&#1593; &#1575;&#1604;&#1607;&#1575;&#1583;&#1574; &#1605;&#1606; &#1575;&#1604;&#1581;&#1590;&#1608;&#1585;<br>&#1575;&#1604;&#1584;&#1610; &#1610;&#1580;&#1593;&#1604; &#1575;&#1604;&#1578;&#1585;&#1575;&#1576; &#1610;&#1578;&#1584;&#1603;&#1585; &#1571;&#1606;&#1607; &#1603;&#1575;&#1606; &#1610;&#1588;&#1578;&#1575;&#1602;</p>
+                      <p>&#1578;&#1615;&#1603;&#1578;&#1576; &#1576;&#1571;&#1585;&#1576;&#1593;&#1577; &#1571;&#1581;&#1585;&#1601;<br>&#1608;&#1578;&#1615;&#1602;&#1585;&#1571; &#1603;&#1571;&#1606;&#1607;&#1575; &#1601;&#1589;&#1604; &#1603;&#1575;&#1605;&#1604;<br>&#1576;&#1610;&#1606; &#1589;&#1605;&#1578;&#1610;&#1606;</p>
+                  </div>
+
+                  <button class="msg-btn" id="msgBtn" onclick="revealMessage()">&#1585;&#1587;&#1575;&#1604;&#1577; &#1582;&#1575;&#1589;&#1577; &#1604;&#1585;&#1607;&#1575;&#1605;</button>
+                  <div class="personal-msg" id="personalMsg"></div>
+              </div>
+              <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+              <script>
+                  const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const x = Math.random() * 100;
+            const y = Math.random() * 100;
+            const size = Math.random() * 2 + 1;
+            const duration = Math.random() * 3 + 2;
+            const delay = Math.random() * 5;
+            star.style.left = x + '%';
+            star.style.top = y + '%';
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.setProperty('--d', duration + 's');
+            star.style.animationDelay = delay + 's';
+            starsContainer.appendChild(star);
+        }
+
+        let extinguished = [false, false, false];
+        function extinguish(index) {
+                      if (extinguished[index]) return;
+            document.getElementById('flame' + index).style.opacity = '0';
+            extinguished[index] = true;
+            if (extinguished.every(v => v)) {
+                setTimeout(() => {
+                                      confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#7c3aed', '#db2777', '#fbbf24'] });
+                    document.getElementById('wish').style.display = 'block';
+                    setTimeout(() => {
+                                              const poem = document.getElementById('poem');
+                        poem.style.display = 'block';
+                        setTimeout(() => poem.style.opacity = '1', 100);
+                        setTimeout(() => {
+                            document.getElementById('msgBtn').style.display = 'inline-block';
+            }, 1200);
+        }, 800);
+}, 500);
+}
+}
+
+        function revealMessage() {
+                      const btn = document.getElementById('msgBtn');
+            btn.style.display = 'none';
+            const msgDiv = document.getElementById('personalMsg');
+            msgDiv.style.display = 'block';
+            const text = "&#1585;&#1607;&#1575;&#1605;&#1548; &#1603;&#1604; &#1593;&#1575;&#1605; &#1608;&#1571;&#1606;&#1578;&#1616; &#1576;&#1582;&#1610;&#1585;. &#1571;&#1578;&#1605;&#1606;&#1609; &#1604;&#1603;&#1616; &#1593;&#1575;&#1605;&#1611;&#1575; &#1605;&#1604;&#1610;&#1574;&#1611;&#1575; &#1576;&#1575;&#1604;&#1601;&#1585;&#1581; &#1608;&#1575;&#1604;&#1606;&#1580;&#1575;&#1581; &#1608;&#1575;&#1604;&#1587;&#1593;&#1575;&#1583;&#1577;. &#1593;&#1610;&#1583; &#1605;&#1610;&#1604;&#1575;&#1583; &#1587;&#1593;&#1610;&#1583; &#1610;&#1575; &#1571;&#1580;&#1605;&#1604; &#1585;&#1607;&#1575;&#1605; &#127800;&#128156;";
+            const temp = document.createElement('div');
+            temp.innerHTML = text;
+            const plainText = temp.textContent || temp.innerText;
+            let i = 0;
+            function type() {
+                              if (i < plainText.length) {
+                    msgDiv.innerHTML += plainText.charAt(i);
+                    i++;
+                    setTimeout(type, 50);
+                              }
+            }
+            type();
+        }
+    </script>
+      </body>
+      </html>
